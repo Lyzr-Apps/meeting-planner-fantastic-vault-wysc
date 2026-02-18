@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "meeting_planner_agent",
+      "type": "Agent",
+      "label": "Meeting Planner Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Agent Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "meeting_planner_agent"
+    },
+    {
+      "source": "meeting_planner_agent",
+      "target": "output_node"
+    }
+  ]
+}

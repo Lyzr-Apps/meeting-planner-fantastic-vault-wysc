@@ -1,0 +1,149 @@
+{
+  "agent_name": "Meeting Planner Agent",
+  "agent_id": "6995d4db52d8ff051e70f63a",
+  "description": "Conversational agent that manages all meeting planning tasks — checks participant availability via free/busy lookup, creates calendar events with attendees and Google Meet links, finds existing meetings, and cancels events upon request.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "The main response message to the user"
+              },
+              "meeting_details": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": ["string", "null"],
+                    "description": "Meeting title"
+                  },
+                  "date": {
+                    "type": ["string", "null"],
+                    "description": "Meeting date in YYYY-MM-DD format"
+                  },
+                  "time": {
+                    "type": ["string", "null"],
+                    "description": "Meeting time in HH:MM format"
+                  },
+                  "duration": {
+                    "type": ["string", "null"],
+                    "description": "Meeting duration e.g. 30 minutes"
+                  },
+                  "attendees": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "List of attendee email addresses"
+                  },
+                  "meet_link": {
+                    "type": ["string", "null"],
+                    "description": "Google Meet link URL"
+                  },
+                  "event_id": {
+                    "type": ["string", "null"],
+                    "description": "Google Calendar event ID"
+                  }
+                },
+                "required": ["title", "date", "time", "duration", "attendees", "meet_link", "event_id"],
+                "additionalProperties": false,
+                "description": "Details of the meeting being discussed"
+              },
+              "available_slots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "description": "Available date in YYYY-MM-DD format"
+                    },
+                    "start_time": {
+                      "type": "string",
+                      "description": "Slot start time in HH:MM format"
+                    },
+                    "end_time": {
+                      "type": "string",
+                      "description": "Slot end time in HH:MM format"
+                    }
+                  },
+                  "required": ["date", "start_time", "end_time"],
+                  "additionalProperties": false
+                },
+                "description": "List of available time slots for scheduling"
+              },
+              "action_type": {
+                "type": "string",
+                "enum": ["schedule", "find", "cancel", "remove_attendee", "list_availability", "general"],
+                "description": "The type of action being performed"
+              }
+            },
+            "required": ["message", "meeting_details", "available_slots", "action_type"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["result"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "result": {
+      "message": "string",
+      "meeting_details": {
+        "title": "string | null",
+        "date": "string | null",
+        "time": "string | null",
+        "duration": "string | null",
+        "attendees": ["string"],
+        "meet_link": "string | null",
+        "event_id": "string | null"
+      },
+      "available_slots": [
+        {
+          "date": "string",
+          "start_time": "string",
+          "end_time": "string"
+        }
+      ],
+      "action_type": "string (schedule | find | cancel | remove_attendee | list_availability | general)"
+    }
+  },
+  "example_response": {
+    "result": {
+      "message": "I found 2 available time slots for your team meeting tomorrow.",
+      "meeting_details": {
+        "title": null,
+        "date": null,
+        "time": null,
+        "duration": null,
+        "attendees": [],
+        "meet_link": null,
+        "event_id": null
+      },
+      "available_slots": [
+        {
+          "date": "2026-02-19",
+          "start_time": "10:00",
+          "end_time": "11:00"
+        },
+        {
+          "date": "2026-02-19",
+          "start_time": "14:00",
+          "end_time": "15:00"
+        }
+      ],
+      "action_type": "list_availability"
+    }
+  }
+}

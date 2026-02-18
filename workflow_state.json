@@ -1,0 +1,37 @@
+{
+  "agents": [
+    {
+      "agent_id": "6995d4db52d8ff051e70f63a",
+      "name": "Meeting Planner Agent",
+      "description": "Conversational agent that manages all meeting planning tasks — checks participant availability via free/busy lookup, creates calendar events with attendees and Google Meet links, finds existing meetings, and cancels events upon request.",
+      "agent_type": "single",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "tool_configs": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": [
+            "GOOGLECALENDAR_LIST_CALENDARS",
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_FIND_EVENT",
+            "GOOGLECALENDAR_DELETE_EVENT",
+            "GOOGLECALENDAR_REMOVE_ATTENDEE"
+          ],
+          "persist_auth": true
+        }
+      ],
+      "managed_agents": []
+    }
+  ],
+  "workflow_pattern": "single_agent",
+  "total_agents": 1
+}

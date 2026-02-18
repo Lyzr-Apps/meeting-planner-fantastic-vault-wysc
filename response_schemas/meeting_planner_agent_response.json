@@ -1,0 +1,56 @@
+{
+  "agent_name": "Meeting Planner Agent",
+  "agent_id": "6995d4db52d8ff051e70f63a",
+  "description": "Conversational agent that manages all meeting planning tasks \u2014 checks participant availability via free/busy lookup, creates calendar events with attendees and Google Meet links, finds existing meetings, and cancels events upon request. Guides user through required inputs like participants, time preferences, and meeting details.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "message": "string",
+      "meeting_details": {
+        "title": "string",
+        "date": "string",
+        "time": "string",
+        "duration": "string",
+        "attendees": [
+          "string"
+        ],
+        "meet_link": "string",
+        "event_id": "string"
+      },
+      "available_slots": [
+        {
+          "date": "string",
+          "start_time": "string",
+          "end_time": "string"
+        }
+      ],
+      "action_type": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "message": "The main response message to the user",
+      "meeting_details": {
+        "title": "sample",
+        "date": "sample",
+        "time": "sample",
+        "duration": "sample",
+        "attendees": [
+          "sample string"
+        ],
+        "meet_link": "sample",
+        "event_id": "sample"
+      },
+      "available_slots": [
+        {
+          "date": "Available date in YYYY-MM-DD format",
+          "start_time": "Slot start time in HH:MM format",
+          "end_time": "Slot end time in HH:MM format"
+        }
+      ],
+      "action_type": "The type of action being performed"
+    }
+  }
+}
